@@ -352,7 +352,7 @@ spec:
           mountPath: /wiz-sensor-store/
         - name: tmp-store
           mountPath: /tmp/
-        {{- if not .Values.global.wizApiToken.wizApiTokensVolumeMount }}
+        {{- if and (not .Values.global.wizApiToken.wizApiTokensVolumeMount) (not .Values.wizApiToken.wizApiTokensVolumeMount) }}
         - name: api-client-secret
           mountPath: /api-client/
         {{- end }}
@@ -554,7 +554,7 @@ spec:
         - name: host-mount
           mountPath: /host
           readOnly: true
-        {{- if not .Values.global.wizApiToken.wizApiTokensVolumeMount }}
+        {{- if and (not .Values.global.wizApiToken.wizApiTokensVolumeMount) (not .Values.wizApiToken.wizApiTokensVolumeMount) }}
         - name: api-client-secret
           mountPath: /api-client/
         - name: api-endpoint-name-secret
@@ -600,7 +600,7 @@ spec:
           path: {{ .Values.daemonset.sensorHostCacheFolder }}
           type: DirectoryOrCreate
       {{- end }}
-      {{- if not .Values.global.wizApiToken.wizApiTokensVolumeMount }}
+      {{- if and (not .Values.global.wizApiToken.wizApiTokensVolumeMount) (not .Values.wizApiToken.wizApiTokensVolumeMount) }}
       - name: api-client-secret
         secret:
           secretName: {{ include "wiz-sensor.secretName" . }}
